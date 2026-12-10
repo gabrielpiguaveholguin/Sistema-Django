@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block content %}
+<main class="container">
+    <div class="row">
+        <div class="col-md-6 offset-md-3">
+            <h1 class="text-center display-3 py-5">{{ tipopagina }}</h1>
+            <div class="list-group">
+                {% for tarea in tareas %}
+                    <a class="list-group-item list-group-item-action" href="{% url 'detalletarea' tarea.id %}">
+                        <header class="d-flex justify-content-between gap-3">
+                            {% if tarea.importante %}
+                                <h2 class="h4 fw-bold text-success">{{ tarea.titulo }}</h2>
+                            {% else %}
+                                <h2 class="h4 fw-bold">{{ tarea.titulo }}</h2>
+                            {% endif %}
+                            <p>{{ tarea.user.username }}</p>
+                        </header>
+                        <p>{{ tarea.descripcion }}</p>
+                        <p>Importante: {{ tarea.importante }}</p>
+                        {% if tarea.fecha_completada %}
+                            <p>{{ tarea.fecha_completada|date:'d/m/Y H:i' }}</p>
+                        {% endif %}
+                    </a>
+                {% empty %}
+                    <p class="text-center text-muted">No hay tareas para mostrar.</p>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</main>
+{% endblock %}
